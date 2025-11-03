@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ title or "Secure Flask App" }}</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background:#f4f6f8; margin:0; }
+    nav { background:#0078ff; color:white; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; }
+    .nav-left { font-weight:700; }
+    .nav-links a { color:white; margin-left:14px; text-decoration:none; font-weight:600; }
+    .container { max-width:760px; margin:40px auto; background:white; padding:24px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    input, textarea, button, select { width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; }
+    button { background:#0078ff; color:white; border:none; cursor:pointer; }
+    button:hover { background:#005fcc; }
+    .error { color:#b00020; font-size:0.95rem; margin-top:6px; }
+    .success { color:green; font-size:0.95rem; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-left">Secure Flask</div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('register') }}">Register</a>
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('messages') }}">Messages</a>
+      <a href="{{ url_for('users') }}">Users</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

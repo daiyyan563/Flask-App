@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Registered Users</h2>
+<p>Passwords are stored securely as hashes (bcrypt). Plaintext is never displayed.</p>
+<table style="width:100%; border-collapse:collapse; margin-top:10px;">
+  <thead>
+    <tr><th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">ID</th>
+        <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Email</th>
+        <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Password Hash</th></tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+      <tr>
+        <td style="padding:8px; border-bottom:1px solid #f0f0f0;">{{ u.id }}</td>
+        <td style="padding:8px; border-bottom:1px solid #f0f0f0;">{{ u.email }}</td>
+        <td style="padding:8px; border-bottom:1px solid #f0f0f0; word-break:break-all; font-size:0.85rem;">{{ u.password_hash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

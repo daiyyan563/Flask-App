@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Submitted Messages</h2>
+{% if contacts %}
+  {% for m in contacts %}
+    <div style="border-bottom:1px solid #eee; padding:10px 0;">
+      <strong>{{ m.name }}</strong> — <em>{{ m.email }}</em><br>
+      <small>{{ m.phone }}</small>
+      <!-- message is output escaped by Jinja (no |safe) -->
+      <p>{{ m.message }}</p>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No messages yet.</p>
+{% endif %}
+{% endblock %}

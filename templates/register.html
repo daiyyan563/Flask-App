@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Register</h2>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  {{ form.email(placeholder='Email') }}
+  {% if form.email.errors %}<div class="error">{{ form.email.errors[0] }}</div>{% endif %}
+  {{ form.password(placeholder='Password') }}
+  {% if form.password.errors %}<div class="error">{{ form.password.errors[0] }}</div>{% endif %}
+  {{ form.confirm(placeholder='Confirm Password') }}
+  {% if form.confirm.errors %}<div class="error">{{ form.confirm.errors[0] }}</div>{% endif %}
+  {{ form.submit() }}
+</form>
+<p class="info">Password must be at least 8 characters and contain uppercase, lowercase, number, and special character.</p>
+{% endblock %}

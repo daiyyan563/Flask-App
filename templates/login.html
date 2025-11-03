@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Login</h2>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  {{ form.email(placeholder='Email') }}
+  {% if form.email.errors %}<div class="error">{{ form.email.errors[0] }}</div>{% endif %}
+  {{ form.password(placeholder='Password') }}
+  {% if form.password.errors %}<div class="error">{{ form.password.errors[0] }}</div>{% endif %}
+  {{ form.submit() }}
+</form>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+{% endblock %}

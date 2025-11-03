@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Contact Us</h2>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  {{ form.name(placeholder='Full Name') }}
+  {% if form.name.errors %}<div class="error">{{ form.name.errors[0] }}</div>{% endif %}
+  {{ form.email(placeholder='Email Address') }}
+  {% if form.email.errors %}<div class="error">{{ form.email.errors[0] }}</div>{% endif %}
+  {{ form.phone(placeholder='Phone Number') }}
+  {% if form.phone.errors %}<div class="error">{{ form.phone.errors[0] }}</div>{% endif %}
+  {{ form.message(rows='4', placeholder='Your Message') }}
+  {% if form.message.errors %}<div class="error">{{ form.message.errors[0] }}</div>{% endif %}
+  {{ form.submit() }}
+</form>
+{% if success %}<div class="success">{{ success }}</div>{% endif %}
+{% endblock %}
